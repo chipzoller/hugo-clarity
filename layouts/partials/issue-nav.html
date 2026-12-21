@@ -1,6 +1,7 @@
 {{/* Links to the previous (older) and next (newer) page in the same section */}}
+{{- $enabled := site.Params.enablePostNavigation | default false -}}
 {{- $mainSections := site.Params.mainSections | default (slice "post") -}}
-{{- if and (in $mainSections .Section) (or .PrevInSection .NextInSection) -}}
+{{- if and $enabled (in $mainSections .Section) (or .PrevInSection .NextInSection) -}}
   <nav
     class="issue-nav"
     aria-label="{{ i18n "post_navigation" | default "Post navigation" }}"

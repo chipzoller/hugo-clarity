@@ -28,6 +28,7 @@
     <div class="post_body">
       {{- .Content }}
     </div>
+    {{- partial "issue-nav.html" . }}
 
     {{- $showRelatedInArticle := $s.showRelatedInArticle }}
     {{- if eq $p.showRelatedInArticle true }}

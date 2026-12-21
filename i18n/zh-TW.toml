@@ -55,6 +55,9 @@ other = "{{ .ReadingTime }} 分鐘閱讀"
 [series_posts]
 other = "相關係列文章"
 
+[post_navigation]
+other = "文章導覽"
+
 # search
 [quick_links]
   other = "搜尋到的結果"

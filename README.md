@@ -257,6 +257,7 @@ These options set global values that some pages or all pages in the site use by 
 | rss_summary_read_more_link | boolean                     | N/A                 |
 | showRelatedInArticle       | boolean                     | yes                 |
 | showRelatedInSidebar       | boolean                     | no                  |
+| enablePostNavigation       | boolean                     | no                  |
 | footerLogo                 | string                      | N/A                 |
 | enableSearch               | boolean                     | N/A                 |
 | blogDir                    | string                      | no                  |
@@ -900,6 +901,17 @@ Related content within a `series` taxonomy can be shown at the end of a piece of
 The site configuration option `showRelatedInArticle` controls if this option is enabled. The same configuration option can be used in a posts frontmatter to disable the feature (but the site configuration overrides the per-page option).
 
 Likewise, the site configuration option `showRelatedInSidebar` controls if related content is shown on the sidebar. There is no corresponding option within a post to disable this.
+
+### Previous and next navigation
+
+Hugo Clarity can add links to the previous (older) and next (newer) page in the same section below the content of single pages. This feature is disabled by default so existing sites are not changed. Enable it in your site configuration:
+
+```toml
+# config/_default/params.toml
+enablePostNavigation = true
+```
+
+When enabled, the navigation is shown only for sections listed in the `mainSections` parameter and is omitted when there is no previous or next page. The links use the `rel="prev"` and `rel="next"` attributes.
 
 ### Maps
 

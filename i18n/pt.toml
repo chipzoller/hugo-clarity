@@ -55,6 +55,9 @@ other = "{{ .ReadingTime }} min read"
 [series_posts]
 other = "Postagens nesta série"
 
+[post_navigation]
+other = "Navegação entre postagens"
+
 # search
 [quick_links]
   other = "Resultados"

@@ -55,6 +55,9 @@ other = "Przeczytasz w {{ .ReadingTime }} minut"
 [series_posts]
 other = "Wpisy w tej serii"
 
+[post_navigation]
+other = "Nawigacja między wpisami"
+
 # search
 [quick_links]
   other = "Wyniki"

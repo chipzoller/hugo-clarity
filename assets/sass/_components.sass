@@ -488,6 +488,24 @@ $iconsPath: '../icons/' !default
     a
       color: $theme
 
+.issue-nav
+  display: flex
+  gap: 1rem
+  margin-top: 2rem
+
+  a
+    flex: 0 1 50%
+    display: flex
+    align-items: center
+    gap: 0.5rem
+    min-height: 44px /* easy to tap */
+
+  /* stays on the right, also without a previous issue */
+  .issue-nav-next
+    margin-left: auto
+    justify-content: flex-end
+    text-align: right
+
 .pagination
   display: flex
 

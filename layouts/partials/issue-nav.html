@@ -1,0 +1,22 @@
+{{/* Links to the previous (older) and next (newer) page in the same section */}}
+{{- $mainSections := site.Params.mainSections | default (slice "post") -}}
+{{- if and (in $mainSections .Section) (or .PrevInSection .NextInSection) -}}
+  <nav
+    class="issue-nav"
+    aria-label="{{ i18n "post_navigation" | default "Post navigation" }}"
+    data-pagefind-ignore
+  >
+    {{- with .PrevInSection -}}
+      <a class="issue-nav-prev" rel="prev" href="{{ .RelPermalink }}">
+        <span aria-hidden="true">←</span>
+        {{ .Title }}
+      </a>
+    {{- end -}}
+    {{- with .NextInSection -}}
+      <a class="issue-nav-next" rel="next" href="{{ .RelPermalink }}">
+        {{ .Title }}
+        <span aria-hidden="true">→</span>
+      </a>
+    {{- end -}}
+  </nav>
+{{- end -}}

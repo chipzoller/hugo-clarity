@@ -55,6 +55,9 @@ other = "Doba čtení {{ .ReadingTime }} min"
 [series_posts]
 other = "Posts in this series"
 
+[post_navigation]
+other = "Navigace mezi příspěvky"
+
 # search
 [quick_links]
   other = "Výsledky"

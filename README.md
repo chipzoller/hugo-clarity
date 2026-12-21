@@ -901,6 +901,10 @@ The site configuration option `showRelatedInArticle` controls if this option is 
 
 Likewise, the site configuration option `showRelatedInSidebar` controls if related content is shown on the sidebar. There is no corresponding option within a post to disable this.
 
+### Previous and next navigation
+
+Hugo Clarity adds links to the previous (older) and next (newer) page in the same section below the content of single pages. The navigation is shown only for sections listed in the `mainSections` parameter and is omitted when there is no previous or next page. The links use the `rel="prev"` and `rel="next"` attributes.
+
 ### Maps
 
 #### Creating and including a map

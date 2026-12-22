@@ -2,7 +2,7 @@
 {{- $centerLogo := $params.centerLogo }}
 {{ $logo := $params.logo }}
 <header class="nav_header" >
-  <nav class="nav">
+  <nav class="nav" aria-label="{{ T "main_navigation" | default "Main navigation" }}">
     {{- if $centerLogo }}
       {{- partialCached "logo" (dict "logo" $logo "class" "nav_hide") }}
     {{- else }}
@@ -30,7 +30,7 @@
       {{- if $centerLogo }}
         {{- partial "logo" (dict "logo" $logo "class" "nav_center") }}
       {{- end }}
-      {{- partialCached "follow" . }}
+      {{- partialCached "follow" . .Lang }}
     </div>
   </nav>
 </header>

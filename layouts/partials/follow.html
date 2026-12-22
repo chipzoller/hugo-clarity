@@ -7,17 +7,18 @@
 <div class='follow'>
   {{- range $items }}
   {{- $url := .URL }}
-  {{- $label := lower .Name }}
+  {{- $name := .Name }}
   {{- if eq $social nil }}
     {{ $url = .url }}
-    {{ $label = lower .item }}
+    {{ $name = .item }}
   {{- end }}
+  {{- $label := lower $name }}
   {{- if and (eq (hasPrefix $url $base) false) (eq (hasPrefix $url "http") false) }}
     {{ $url = absLangURL $url }}
   {{- end }}
-  <a href="{{ $url }}">
+  <a href="{{ $url }}" aria-label="{{ $name }}">
     {{ partial "sprite" (dict "icon" $label) }}
   </a>
   {{- end }}
-  {{- partialCached "mode" . }}
+  {{- partialCached "mode" . .Lang }}
 </div>

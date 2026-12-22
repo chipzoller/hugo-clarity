@@ -58,6 +58,15 @@ other = "Posts in this series"
 [post_navigation]
 other = "Post navigation"
 
+[main_navigation]
+other = "Main navigation"
+
+[color_mode]
+other = "Toggle light/dark mode"
+
+[to_top]
+other = "Back to top"
+
 # search
 [quick_links]
   other = "Results"

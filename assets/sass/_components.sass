@@ -194,7 +194,7 @@ $iconsPath: '../icons/' !default
 
   &_translucent
     background-color: rgba($theme, 0.15)
-    color: $theme
+    color: var(--tag-color)
     border: 1px solid transparent
   &_tally
     padding: 0 0.75rem
@@ -288,7 +288,7 @@ $iconsPath: '../icons/' !default
     margin: 1rem auto
   &_content
     a:not(.button)
-      color: $theme
+      color: var(--link-color)
     ul, ol
       list-style: initial
       padding: 0.5rem 1.25rem
@@ -296,6 +296,10 @@ $iconsPath: '../icons/' !default
         padding-top: 0.25rem
     ol
       list-style: decimal
+  &_body
+    a:not(.button):not(.link)
+      text-decoration: underline
+      text-underline-offset: 2px
 
 .scrollable
   display: grid
@@ -322,8 +326,11 @@ $iconsPath: '../icons/' !default
   text-decoration: none !important
   font-size: 1.25rem
   cursor: pointer
-  &, &:focus
+  &:focus:not(:focus-visible)
     outline: none
+  &:focus-visible
+    outline: 2px solid currentColor
+    outline-offset: 2px
 
 .mb-0
   margin-bottom: 0 !important
@@ -453,6 +460,11 @@ $iconsPath: '../icons/' !default
     padding: 1rem
   &_footer
     padding: 0 1rem 2.25rem 1rem
+  .pale
+    a:not(.button):not(.link)
+      color: var(--link-color)
+      text-decoration: underline
+      text-underline-offset: 2px
   &_thumbnail
     min-height: 10rem
     display: none
@@ -486,7 +498,9 @@ $iconsPath: '../icons/' !default
     grid-gap: 1rem
   &_bio
     a
-      color: $theme
+      color: var(--link-color)
+      text-decoration: underline
+      text-underline-offset: 2px
 
 .issue-nav
   display: flex
@@ -559,7 +573,7 @@ $iconsPath: '../icons/' !default
 
 figcaption
   font-style: italic
-  opacity: 0.67
+  opacity: 0.85
   font-size: 0.9rem
 
 .to
@@ -605,14 +619,17 @@ figcaption
     background-color: var(--translucent-light)
     border-radius: 1rem
     height: 1.5rem
-    outline: none
     border: none
     -webkit-appearance: none
     cursor: pointer
     position: relative
-    position: relative
     overflow: hidden
     box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.15)
+    &:focus:not(:focus-visible)
+      outline: none
+    &:focus-visible
+      outline: 2px solid $haze
+      outline-offset: 2px
     &::after
       content: ""
       position: absolute
@@ -725,13 +742,17 @@ figcaption
   &_field
     padding: 0.5rem 1rem
     width: 100%
-    outline: none
     color: var(--text)
     background: var(--post-bg)
     border: 1px solid var(--border)
     border-radius: 8px
     font-size: 1rem
     box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.1)
+    &:focus:not(:focus-visible)
+      outline: none
+    &:focus-visible
+      outline: 2px solid var(--link-color)
+      outline-offset: 2px
     &:hover, &:focus
       // background: var(--search-bg)
   &_field:focus + &_label

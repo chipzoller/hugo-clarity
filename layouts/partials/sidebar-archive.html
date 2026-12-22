@@ -1,0 +1,54 @@
+{{- /* Archive in the sidebar: decade, year and month can be expanded, the path to the shown post is open */}}
+{{- $mainSections := site.Params.mainSections | default (slice "post") }}
+{{- $pages := where (where site.RegularPages "Type" "in" $mainSections) "Params.showdate" "!=" false }}
+{{- $currentPage := . }}
+{{- $yearsGrouped := $pages.GroupByDate "2006" }}
+
+{{- /* collect the decades */}}
+{{- $decades := slice }}
+{{- range $yearsGrouped }}
+  {{- $decade := mul (div (int .Key) 10) 10 }}
+  {{- if not (in $decades $decade) }}
+    {{- $decades = $decades | append $decade }}
+  {{- end }}
+{{- end }}
+
+{{- with $decades }}
+<h2 class="mt-4" id="archive-section">{{ T "archive" }}</h2>
+<nav class="archive" aria-labelledby="archive-section">
+  {{- range $decades }}
+  {{- $currentDecade := . }}
+  {{- $isCurrentDecade := false }}
+  {{- range $yearsGrouped }}
+    {{- if and (eq (mul (div (int .Key) 10) 10) $currentDecade) (in .Pages $currentPage) }}
+      {{- $isCurrentDecade = true }}
+    {{- end }}
+  {{- end }}
+  <details class="archive_details archive_decade"{{ if $isCurrentDecade }} open{{ end }}>
+    <summary>{{ T "decade_format" (dict "Decade" $currentDecade) }}</summary>
+    {{- range $yearsGrouped }}
+    {{- if eq (mul (div (int .Key) 10) 10) $currentDecade }}
+    <details class="archive_details archive_year"{{ if in .Pages $currentPage }} open{{ end }}>
+      <summary>{{ .Key }}</summary>
+      {{- range .Pages.GroupByDate "January" }}
+      <details class="archive_details archive_month"{{ if in .Pages $currentPage }} open{{ end }}>
+        <summary>{{ .Key }} ({{ len .Pages }})</summary>
+        <ul class="archive_posts">
+          {{- range .Pages }}
+          {{- /* the shown post is no link: it would lead to the same page */}}
+          {{- if eq . $currentPage }}
+          <li class="archive_active" aria-current="page">{{ .Title | markdownify }}</li>
+          {{- else }}
+          <li><a href="{{ .Permalink }}">{{ .Title | markdownify }}</a></li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </details>
+      {{- end }}
+    </details>
+    {{- end }}
+    {{- end }}
+  </details>
+  {{- end }}
+</nav>
+{{- end }}

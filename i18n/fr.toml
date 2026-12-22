@@ -82,3 +82,9 @@ other = "Retour en haut de page"
   other = "La requête est trop courte"
 [type_to_search]
   other = "Tapez pour rechercher"
+
+[archive]
+other = "Archives"
+
+[decade_format]
+other = "Années {{ .Decade }}"

@@ -82,3 +82,9 @@ other = "Voltar ao topo"
   other = "A consulta é muito curta"
 [type_to_search]
   other = "Digite para pesquisar"
+
+[archive]
+other = "Arquivo"
+
+[decade_format]
+other = "Anos {{ .Decade }}"

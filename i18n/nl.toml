@@ -73,3 +73,9 @@ other = "Navigatie tussen berichten"
   other = "Zoekopdracht is te kort"
 [type_to_search]
   other = "Type om te zoeken"
+
+[archive]
+other = "Archief"
+
+[decade_format]
+other = "Jaren {{ .Decade }}"

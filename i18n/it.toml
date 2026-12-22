@@ -73,3 +73,9 @@ other = "Navigazione tra gli articoli"
   other = "La richiesta è troppo corta"
 [type_to_search]
   other = "Digita per iniziare la ricerca"
+
+[archive]
+other = "Archivio"
+
+[decade_format]
+other = "Anni {{ .Decade }}"

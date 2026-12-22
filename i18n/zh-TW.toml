@@ -73,3 +73,9 @@ other = "文章導覽"
   other = "搜尋字元太短"
 [type_to_search]
   other = "請輸入內容尋找"
+
+[archive]
+other = "歸檔"
+
+[decade_format]
+other = "{{ .Decade }}年代"

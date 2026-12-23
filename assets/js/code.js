@@ -36,7 +36,7 @@ const panelHide = 'panel_hide';
 const panelFrom = 'panel_from';
 const panelBox = 'panel_box';
 const fullHeight = 'initial';
-const highlightWrap = 'highlight_wrap'
+const highlightWrap = 'highlight_wrap';
 
 function wrapOrphanedPreElements() {
   const pres = elems('pre');
@@ -64,8 +64,6 @@ function codeBlocks() {
   const markedCodeBlocks = elems('code');
   const blocks = Array.from(markedCodeBlocks).filter(function(block){
     return hasClasses(block) && !Array.from(block.classList).includes('noClass');
-  }).map(function(block){
-    return block
   });
   return blocks;
 }
@@ -79,14 +77,14 @@ function codeBlockFits(block) {
 
 function maxHeightIsSet(elem) {
   let maxHeight = elem.style.maxHeight;
-  return maxHeight.includes('px')
+  return maxHeight.includes('px');
 }
 
-function restrainCodeBlockHeight(lines) {
+function restrainCodeBlockHeight(lines, premeasuredLastLinePos) {
   const lastLine = lines[maxLines-1];
   let maxCodeBlockHeight = fullHeight;
   if(lastLine) {
-    const lastLinePos = lastLine.offsetTop;
+    const lastLinePos = premeasuredLastLinePos !== undefined ? premeasuredLastLinePos : lastLine.offsetTop;
     if(lastLinePos !== 0) {
       maxCodeBlockHeight = `${lastLinePos}px`;
       const codeBlock = lines[0].parentNode;
@@ -99,33 +97,6 @@ function restrainCodeBlockHeight(lines) {
     }
   }
 }
-
-const blocks = codeBlocks();
-
-function collapseCodeBlock(block) {
-  const lines = elems(lineClass, block);
-  const codeLines = lines.length;
-  if (codeLines > maxLines) {
-    const expandDot = createEl()
-    pushClass(expandDot, panelExpand);
-    pushClass(expandDot, panelFrom);
-    expandDot.title = "Toggle code block expand";
-    expandDot.textContent = "...";
-    const outerBlock = block.closest('.highlight');
-    window.setTimeout(function(){
-      const expandIcon = outerBlock.nextElementSibling.lastElementChild;
-      deleteClass(expandIcon, panelHide);
-    }, 150)
-
-    restrainCodeBlockHeight(lines);
-    const highlightElement = block.parentNode.parentNode;
-    highlightElement.appendChild(expandDot);
-  }
-}
-
-blocks.forEach(function(block){
-  collapseCodeBlock(block);
-})
 
 function actionPanel() {
   const panel = createEl();
@@ -163,7 +134,7 @@ function toggleLineWrap(elem) {
 }
 
 function copyCode(codeElement) {
-  lineNumbers = elems('.ln', codeElement);
+  const lineNumbers = elems('.ln', codeElement);
   // remove line numbers before copying
   if(lineNumbers.length) {
     lineNumbers.forEach(function(line){
@@ -176,34 +147,74 @@ function copyCode(codeElement) {
   copyToClipboard(codeToCopy);
 }
 
-function disableCodeLineNumbers(block){
-  const lines = elems(lineClass, block)
-  toggleLineNumbers(lines);
-}
-
 (function codeActions(){
   const blocks = codeBlocks();
-
   const highlightWrapId = highlightWrap;
-  blocks.forEach(function(block){
-    // disable line numbers if disabled globally
-    const showLines = elem('body').dataset.lines;
-    parseBoolean(showLines) === false ? disableCodeLineNumbers(block) : false;
 
-    const highlightElement = block.parentNode.parentNode;
-    // wrap code block in a div
-    const highlightWrapper = createEl();
-    highlightWrapper.className = highlightWrapId;
-    wrapEl(highlightElement, highlightWrapper);
+  if (blocks.length) {
+    const showLines = parseBoolean(body.dataset.lines) !== false;
 
-    const panel = actionPanel();
-    // show wrap icon only if the code block needs wrapping
-    const wrapIcon = elem(`.${wrapId}`, panel);
-    codeBlockFits(block) ? false : deleteClass(wrapIcon, panelHide);
+    // Phase 1: Batch all layout reads (offsetTop, offsetWidth) before any DOM mutation
+    // to prevent forced synchronous reflows (layout thrashing).
+    const measurements = blocks.map(function(block) {
+      const lines = elems(lineClass, block);
+      const isCollapsible = lines.length > maxLines;
+      const lastLinePos = (isCollapsible && lines[maxLines - 1]) ? lines[maxLines - 1].offsetTop : 0;
+      const fits = codeBlockFits(block);
+      return { block: block, lines: lines, isCollapsible: isCollapsible, lastLinePos: lastLinePos, fits: fits };
+    });
 
-    // append buttons
-    highlightWrapper.appendChild(panel);
-  });
+    // Phase 2: Batch all DOM writes without interleaving geometric reads.
+    measurements.forEach(function(item) {
+      const block = item.block;
+      const lines = item.lines;
+      const highlightElement = block.parentNode.parentNode;
+
+      if (!showLines) {
+        lines.forEach(function(lineEl) {
+          modifyClass(lineEl, 'pre_nolines');
+        });
+      }
+
+      if (item.isCollapsible) {
+        const expandDot = createEl();
+        pushClass(expandDot, panelExpand);
+        pushClass(expandDot, panelFrom);
+        expandDot.title = "Toggle code block expand";
+        expandDot.textContent = "...";
+        restrainCodeBlockHeight(lines, item.lastLinePos);
+        highlightElement.appendChild(expandDot);
+      }
+
+      // wrap code block in a div
+      const highlightWrapper = createEl();
+      highlightWrapper.className = highlightWrapId;
+      wrapEl(highlightElement, highlightWrapper);
+
+      const panel = actionPanel();
+      // show wrap icon only if the code block needs wrapping
+      if (!item.fits) {
+        const wrapIcon = elem(`.${wrapId}`, panel);
+        deleteClass(wrapIcon, panelHide);
+      }
+      if (item.isCollapsible) {
+        const expandIcon = panel.lastElementChild;
+        deleteClass(expandIcon, panelHide);
+      }
+
+      // append buttons
+      highlightWrapper.appendChild(panel);
+
+      let label = block.dataset.lang;
+      label = label === 'sh' ? 'bash' : label;
+      if (label && label !== "fallback") {
+        const labelEl = createEl();
+        labelEl.textContent = label;
+        pushClass(labelEl, 'lang');
+        highlightWrapper.appendChild(labelEl);
+      }
+    });
+  }
 
   function isItem(target, id) {
     // if is item or within item
@@ -260,18 +271,4 @@ function disableCodeLineNumbers(block){
       }
     }
   });
-
-  (function addLangLabel() {
-    const blocks = codeBlocks();
-    blocks.forEach(function(block){
-      let label = block.dataset.lang;
-      label = label === 'sh' ? 'bash' : label;
-      if(label !== "fallback") {
-        const labelEl = createEl();
-        labelEl.textContent = label;
-        pushClass(labelEl, 'lang');
-        block.closest(`.${highlightWrap}`).appendChild(labelEl);
-      }
-    });
-  })();
 })();

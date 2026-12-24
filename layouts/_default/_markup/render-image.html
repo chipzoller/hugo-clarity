@@ -3,8 +3,7 @@
 {{- $imagesDir := $page.Site.Params.imagesDir -}}
 {{- $alt := .Text -}}
 {{- $cap := .Title -}}
-{{- $scratch := newScratch -}}
-{{- $scratch.Set "classes" "image_figure" -}}
+{{- $classes := "image_figure" -}}
 
 {{/* Determine if page bundles are set. */}}
 {{- $bundle := $page.Site.Params.usePageBundles -}}
@@ -19,14 +18,14 @@
 {{- $image := "" -}}
 {{- $svgContent := "" -}}
 {{- if strings.HasPrefix $file "http" -}}
-  {{- $scratch.Add "classes" " image_external" -}}
+  {{- $classes = printf "%s %s" $classes "image_external" -}}
   {{- $image = resources.GetRemote $file -}}
   {{- with $image }}
     {{- if eq $image.MediaType.MainType "image" -}}
       {{- if eq $image.MediaType.SubType "svg" -}}
         {{- $svgContent = $image.Content -}}
         {{- $image = "" -}}
-        {{- $scratch.Add "classes" " image_svg" -}}
+        {{- $classes = printf "%s %s" $classes "image_svg" -}}
       {{- else -}}
         {{- $file = path.Join $imagesDir $image -}}
         {{- $image = $image.Content | resources.FromString $file -}}
@@ -36,7 +35,7 @@
     {{- end -}}
   {{- end -}}
 {{- else -}}
-  {{- $scratch.Add "classes" " image_internal" -}}
+  {{- $classes = printf "%s %s" $classes "image_internal" -}}
   {{- $file = (path.Clean $file) -}}
   {{/* If the file path starts with the page's RelPermalink (root-relative path into a page bundle),
        strip the prefix so GetMatch and sibling format lookup can resolve the relative resource. */}}
@@ -71,7 +70,7 @@
         {{- $file = $image.RelPermalink -}}
         {{- $image = "" -}}
         {{- $bundle = false -}}
-        {{- $scratch.Add "classes" " image_svg" -}}
+        {{- $classes = printf "%s %s" $classes "image_svg" -}}
       {{- end -}}
     {{- else -}}
       {{- $bundle = false -}}
@@ -92,6 +91,6 @@
     "webPath" $page.RelPermalink
     "alt" $alt
     "cap" $cap
-    "classes" ($scratch.Get "classes")
+    "classes" $classes
     "bundle" $bundle
 ) -}}

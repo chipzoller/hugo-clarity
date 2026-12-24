@@ -127,6 +127,11 @@ function initializeSearch(index) {
           }
         });
       }
+
+      const searchTerm = searchField.value.trim().toLowerCase();
+      if(searchTerm.length) {
+        search(searchTerm, searchScope);
+      }
     }
   }
 
@@ -149,34 +154,6 @@ function initializeSearch(index) {
     }
   }
 
-  function hasSearchResults() {
-    const searchResults = elem('.results');
-    if(searchResults) {
-        const body = searchResults.innerHTML.length;
-        return [searchResults, body];
-    }
-    return false
-  }
-
-  function clearSearchResults() {
-    let searchResults = hasSearchResults();
-    if(searchResults) {
-      searchResults = searchResults[0];
-      searchResults.innerHTML = "";
-      // clear search field
-      const searchField = elem(searchFieldClass);
-      searchField.value = "";
-    }
-  }
-
-  function onEscape(fn){
-    window.addEventListener('keydown', function(event){
-      if(event.code === "Escape") {
-        fn();
-      }
-    });
-  }
-
   let main = elem('main');
   if(!main) {
     main = elem('.main');
@@ -184,16 +161,34 @@ function initializeSearch(index) {
 
   searchPageElement ? false : liveSearch();
   passiveSearch();
+}
 
-  highlightSearchTerms(findQuery(), '.post_body', 'mark', 'search-term');
+function hasSearchResults() {
+  const searchResults = elem('.results');
+  if(searchResults) {
+    const body = searchResults.innerHTML.length;
+    return [searchResults, body];
+  }
+  return false;
+}
 
-  onEscape(clearSearchResults);
+function clearSearchResults() {
+  let searchResults = hasSearchResults();
+  if(searchResults) {
+    searchResults = searchResults[0];
+    searchResults.innerHTML = "";
+    // clear search field
+    const searchField = elem(searchFieldClass);
+    if(searchField) {
+      searchField.value = "";
+    }
+  }
+}
 
-  window.addEventListener('click', function(event){
-    const target = event.target;
-    const isSearch = target.closest(searchClass) || target.matches(searchClass);
-    if(!isSearch && !searchPageElement) {
-      clearSearchResults();
+function onEscape(fn) {
+  window.addEventListener('keydown', function(event) {
+    if(event.code === "Escape") {
+      fn();
     }
   });
 }
@@ -203,6 +198,9 @@ function highlightSearchTerms(search, context, wrapper = 'mark', cssClass = '') 
   if(query){
 
     let container = elem(context);
+    if(!container) {
+      return;
+    }
     let reg = new RegExp("(" + search + ")", "gi");
 
     function searchInNode(parentNode, search) {
@@ -227,16 +225,122 @@ function highlightSearchTerms(search, context, wrapper = 'mark', cssClass = '') 
   }
 }
 
-window.addEventListener('load', function() {
+let searchInitialized = false;
+let searchIndexPromise = null;
+
+function getSearchIndexUrl() {
   const pageLanguage = elem('body').dataset.lang;
-  const searchIndexLangSlug = pageLanguage === defaultSiteLanguage ? '': `${pageLanguage}/`;
-  let searchIndex = `${searchIndexLangSlug}index.json`;
-  searchIndex = new URL(`${baseURL}${searchIndex}`).href;
-  fetch(searchIndex)
-  .then(response => response.json())
-  .then(function(data) {
-    data = data.length ? data : [];
-    initializeSearch(data);
-  })
-  .catch((error) => console.error(error));
-});
+  const searchIndexLangSlug = pageLanguage === defaultSiteLanguage ? '' : `${pageLanguage}/`;
+  const searchIndex = `${searchIndexLangSlug}index.json`;
+  return new URL(`${baseURL}${searchIndex}`).href;
+}
+
+function loadSearchIndex() {
+  if(searchInitialized) {
+    return Promise.resolve(true);
+  }
+
+  if(searchIndexPromise) {
+    return searchIndexPromise;
+  }
+
+  searchIndexPromise = fetch(getSearchIndexUrl())
+    .then(response => {
+      if(!response.ok) {
+        throw new Error(`Failed to fetch search index (${response.status})`);
+      }
+      return response.json();
+    })
+    .then(function(data) {
+      data = Array.isArray(data) ? data : [];
+      if(!searchInitialized) {
+        initializeSearch(data);
+        searchInitialized = true;
+      }
+      return true;
+    })
+    .catch((error) => {
+      searchIndexPromise = null;
+      console.error(error);
+      return false;
+    });
+
+  return searchIndexPromise;
+}
+
+function setupSearchUi() {
+  highlightSearchTerms(findQuery(), '.post_body', 'mark', 'search-term');
+
+  onEscape(clearSearchResults);
+
+  window.addEventListener('click', function(event) {
+    const target = event.target;
+    const isSearch = target.closest(searchClass) || target.matches(searchClass);
+    if(!isSearch && !elem('#searchpage')) {
+      clearSearchResults();
+    }
+  });
+
+  const searchField = elem(searchFieldClass);
+  if(searchField && !elem('#searchpage')) {
+    const searchScope = searchField.dataset.scope;
+    searchField.addEventListener('keydown', function(event) {
+      if(searchInitialized || event.key !== 'Enter') {
+        return;
+      }
+
+      const searchTerm = searchField.value.trim().toLowerCase();
+      if(searchTerm.length) {
+        const scopeParameter = searchScope ? `&scope=${searchScope}` : '';
+        window.location.href = new URL(baseURL + `search/?query=${searchTerm}${ scopeParameter }`).href;
+      }
+    });
+  }
+}
+
+function primeSearchIndex() {
+  const searchField = elem(searchFieldClass);
+  if(!searchField || elem('#searchpage')) {
+    return;
+  }
+
+  const triggerEvents = ['focus', 'input', 'pointerdown', 'touchstart'];
+  function cleanup() {
+    triggerEvents.forEach(eventName => {
+      searchField.removeEventListener(eventName, onSearchIntent);
+    });
+  }
+  function onSearchIntent() {
+    loadSearchIndex().then(loaded => {
+      if(loaded) {
+        cleanup();
+      }
+    });
+  }
+
+  triggerEvents.forEach(eventName => {
+    const options = eventName === 'input' ? false : { passive: true };
+    searchField.addEventListener(eventName, onSearchIntent, options);
+  });
+
+  if(document.activeElement === searchField || searchField.value.trim().length) {
+    onSearchIntent();
+  }
+}
+
+function bootstrapSearch() {
+  setupSearchUi();
+
+  if(elem('#searchpage')) {
+    loadSearchIndex();
+    return;
+  }
+
+  primeSearchIndex();
+}
+
+if(document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrapSearch, { once: true });
+} else {
+  bootstrapSearch();
+}

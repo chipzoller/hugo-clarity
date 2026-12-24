@@ -73,3 +73,9 @@ other = "Navegació entre publicacions"
   other = "La consulta és massa curta"
 [type_to_search]
   other = "Escriu per cercar"
+
+[archive]
+other = "Arxiu"
+
+[decade_format]
+other = "Anys {{ .Decade }}"

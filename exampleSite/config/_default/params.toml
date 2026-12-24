@@ -78,6 +78,9 @@ mainSections = [
 # show links to the previous and next page in mainSections on single pages
 # enablePostNavigation = true
 
+# show an archive of the posts in mainSections in the sidebar, by decade, year and month
+# enableSidebarArchive = true
+
 # Label Non inline images on an article body
 figurePositionShow = false # toggle on or off globally
 # you can toggle this behaviour on or off on per page using the same variable inside your articles frontmatter

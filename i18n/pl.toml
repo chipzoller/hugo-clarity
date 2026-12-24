@@ -73,3 +73,9 @@ other = "Nawigacja między wpisami"
   other = "Zapytanie jest zbyt krótkie"
 [type_to_search]
   other = "Pisz by szukać"
+
+[archive]
+other = "Archiwum"
+
+[decade_format]
+other = "Lata {{ .Decade }}."

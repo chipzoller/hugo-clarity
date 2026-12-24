@@ -73,3 +73,9 @@ other = "Yazılar arasında gezinme"
   other = "Sorgu çok kısa"
 [type_to_search]
   other = "Aramak için yazın"
+
+[archive]
+other = "Arşiv"
+
+[decade_format]
+other = "{{ .Decade }}'ler"

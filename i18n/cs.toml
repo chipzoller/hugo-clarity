@@ -73,3 +73,9 @@ other = "Navigace mezi příspěvky"
   other = "Dotaz je příliš krátký"
 [type_to_search]
   other = "Pište pro hledání"
+
+[archive]
+other = "Archiv"
+
+[decade_format]
+other = "Léta {{ .Decade }}"

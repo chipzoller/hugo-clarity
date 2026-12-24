@@ -491,6 +491,63 @@ $iconsPath: '../icons/' !default
       left: -2rem
         // display: none
 
+.archive
+  &_details
+    margin-bottom: 0.2rem
+    summary
+      cursor: pointer
+      list-style: none
+      display: flex
+      align-items: center
+      padding: 2px 0
+      // chevron: points right when closed, down when open
+      &::before
+        content: ""
+        flex: none
+        width: 0.45em
+        height: 0.45em
+        margin: 0 12px 0 3px
+        border: solid currentColor
+        border-width: 0 2px 2px 0
+        transform: rotate(-45deg)
+      // hide the native marker in Safari
+      &::-webkit-details-marker
+        display: none
+      &:focus-visible
+        outline: 2px solid currentColor
+        outline-offset: 2px
+      // only with a mouse, touch devices would keep the underline after a tap
+      @media (hover: hover)
+        &:hover
+          text-decoration: underline
+      // easier to tap in the mobile menu
+      @media screen and (max-width: $mobile-menu-breakpoint)
+        min-height: 40px
+    &[open] > summary::before
+      transform: rotate(45deg)
+    // mark the path to the shown post, also while it is collapsed
+    &:has(.archive_active) > summary
+      font-weight: 700
+  &_year, &_month
+    margin-left: 18px
+  &_month summary
+    text-transform: capitalize
+  &_posts
+    list-style: disc
+    padding-left: 36px
+    margin: 5px 0 10px 0
+    li
+      margin-bottom: 4px
+      line-height: 1.4
+    a
+      color: var(--theme)
+      @media (hover: hover)
+        &:hover
+          text-decoration: underline
+  // the shown post: bold like the path to it, no link
+  &_active
+    font-weight: 700
+
 .author
   &_header
     display: grid

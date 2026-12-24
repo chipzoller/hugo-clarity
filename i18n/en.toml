@@ -82,3 +82,9 @@ other = "Back to top"
   other = "Query is too short"
 [type_to_search]
   other = "Type to search"
+
+[archive]
+other = "Archive"
+
+[decade_format]
+other = "{{ .Decade }}s"

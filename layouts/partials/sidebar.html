@@ -80,6 +80,10 @@
       </li>
       {{- end }}
     </ul>
+    {{- if $s.enableSidebarArchive }}
+    {{- partial "sidebar-archive" . }}
+    {{- end }}
+
     {{- $tagsLimit := (default 100 $s.numberOfTagsShown) }}
     {{- range $key, $value := .Site.Taxonomies }}
     {{- if gt $value 0 }}

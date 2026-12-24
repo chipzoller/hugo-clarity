@@ -73,3 +73,9 @@ other = "Navigasjon mellom innlegg"
   other = "Søket er for kort"
 [type_to_search]
   other = "Skriv for å søke"
+
+[archive]
+other = "Arkiv"
+
+[decade_format]
+other = "{{ .Decade }}-tallet"

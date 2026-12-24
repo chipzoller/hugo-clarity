@@ -73,3 +73,9 @@ other = "投稿ナビゲーション"
   other = "検索文字列が短すぎます"
 [type_to_search]
   other = "入力して検索"
+
+[archive]
+other = "アーカイブ"
+
+[decade_format]
+other = "{{ .Decade }}年代"

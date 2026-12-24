@@ -258,6 +258,7 @@ These options set global values that some pages or all pages in the site use by 
 | showRelatedInArticle       | boolean                     | yes                 |
 | showRelatedInSidebar       | boolean                     | no                  |
 | enablePostNavigation       | boolean                     | no                  |
+| enableSidebarArchive       | boolean                     | no                  |
 | footerLogo                 | string                      | N/A                 |
 | enableSearch               | boolean                     | N/A                 |
 | blogDir                    | string                      | no                  |
@@ -912,6 +913,17 @@ enablePostNavigation = true
 ```
 
 When enabled, the navigation is shown only for sections listed in the `mainSections` parameter and is omitted when there is no previous or next page. The links use the `rel="prev"` and `rel="next"` attributes.
+
+### Archive in the sidebar
+
+Hugo Clarity can show an archive of all posts in the sidebar, grouped by decade, year and month. Each level can be expanded, and the path to the shown post is open and marked in bold. This feature is disabled by default so existing sites are not changed. Enable it in your site configuration:
+
+```toml
+# config/_default/params.toml
+enableSidebarArchive = true
+```
+
+The archive contains the pages of the sections listed in the `mainSections` parameter. Pages with `showDate = false` in their front matter are left out.
 
 ### Maps
 

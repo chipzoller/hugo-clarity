@@ -73,3 +73,9 @@ other = "文章导航"
   other = "搜索字符太短"
 [type_to_search]
   other = "请输入内容查找"
+
+[archive]
+other = "归档"
+
+[decade_format]
+other = "{{ .Decade }}年代"

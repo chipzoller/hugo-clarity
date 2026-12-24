@@ -73,3 +73,9 @@ other = "Beitragsnavigation"
   other = "Abfrage ist zu kurz"
 [type_to_search]
   other = "Zum Suchen eingeben"
+
+[archive]
+other = "Archiv"
+
+[decade_format]
+other = "{{ .Decade }}er"

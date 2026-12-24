@@ -80,12 +80,16 @@
       </li>
       {{- end }}
     </ul>
+    {{- if $s.enableSidebarArchive }}
+    {{- partial "sidebar-archive" . }}
+    {{- end }}
+
     {{- $tagsLimit := (default 100 $s.numberOfTagsShown) }}
     {{- range $key, $value := .Site.Taxonomies }}
     {{- if gt $value 0 }}
     <div>
       <h2 class="mt-4 taxonomy" id="{{ $key }}-section">{{ T $key }}</h2>
-      <nav class="tags_nav">
+      <nav class="tags_nav" aria-labelledby="{{ $key }}-section">
         {{- $onPageTags := $.Page.Params.tags }}
         {{- $slicedTags := ($value.ByCount | first $tagsLimit) }}
         {{- range $slicedTags }}

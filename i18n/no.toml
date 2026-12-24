@@ -55,6 +55,9 @@ other = "{{ .ReadingTime }} min lesing"
 [series_posts]
 other = "Flere innlegg i denne serien"
 
+[post_navigation]
+other = "Navigasjon mellom innlegg"
+
 # search
 [quick_links]
   other = "Resultater"
@@ -70,3 +73,9 @@ other = "Flere innlegg i denne serien"
   other = "Søket er for kort"
 [type_to_search]
   other = "Skriv for å søke"
+
+[archive]
+other = "Arkiv"
+
+[decade_format]
+other = "{{ .Decade }}-tallet"

@@ -55,6 +55,9 @@ other = "Doba čtení {{ .ReadingTime }} min"
 [series_posts]
 other = "Posts in this series"
 
+[post_navigation]
+other = "Navigace mezi příspěvky"
+
 # search
 [quick_links]
   other = "Výsledky"
@@ -70,3 +73,9 @@ other = "Posts in this series"
   other = "Dotaz je příliš krátký"
 [type_to_search]
   other = "Pište pro hledání"
+
+[archive]
+other = "Archiv"
+
+[decade_format]
+other = "Léta {{ .Decade }}"

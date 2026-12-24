@@ -2,7 +2,7 @@
 {{- $centerLogo := $params.centerLogo }}
 {{ $logo := $params.logo }}
 <header class="nav_header" >
-  <nav class="nav">
+  <nav class="nav" aria-label="{{ T "main_navigation" | default "Main navigation" }}">
     {{- if $centerLogo }}
       {{- partialCached "logo" (dict "logo" $logo "class" "nav_hide") }}
     {{- else }}
@@ -22,7 +22,7 @@
         <div class="nav_sub">
           <span class="nav_child"></span>
           {{ range .Site.Home.AllTranslations }}
-          <a href="{{ .Permalink }}" class="nav_child nav_item">{{ .Language.LanguageName }}</a>
+          <a href="{{ .Permalink }}" class="nav_child nav_item">{{ .Language.Label }}</a>
           {{ end }}
         </div>
       </div>
@@ -30,7 +30,7 @@
       {{- if $centerLogo }}
         {{- partial "logo" (dict "logo" $logo "class" "nav_center") }}
       {{- end }}
-      {{- partialCached "follow" . }}
+      {{- partialCached "follow" . .Lang }}
     </div>
   </nav>
 </header>

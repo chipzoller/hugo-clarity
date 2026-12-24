@@ -55,6 +55,9 @@ other = "{{ .ReadingTime }} min leestijd"
 [series_posts]
 other = "Berichten in deze serie"
 
+[post_navigation]
+other = "Navigatie tussen berichten"
+
 # search
 [quick_links]
   other = "Resultaten"
@@ -70,3 +73,9 @@ other = "Berichten in deze serie"
   other = "Zoekopdracht is te kort"
 [type_to_search]
   other = "Type om te zoeken"
+
+[archive]
+other = "Archief"
+
+[decade_format]
+other = "Jaren {{ .Decade }}"

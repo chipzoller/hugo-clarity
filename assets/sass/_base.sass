@@ -1,3 +1,7 @@
+@use "sass:color"
+@use "variables" as *
+@use "override" as *
+
 *
   box-sizing: border-box
   -webkit-appearance: none
@@ -35,17 +39,20 @@ body
 a
   text-decoration: none
   color: inherit
-  &:focus, &:focus-within
-    outline: none !important
+  &:focus:not(:focus-visible)
+    outline: none
+  &:focus-visible
+    outline: 2px solid currentColor
+    outline-offset: 2px
 
-h1,h2,h3,h4,h5
+h1,h2,h3,h4,h5,h6
   font-family: inherit
   font-weight: 300
   padding: 5px 0
   margin: 15px 0
   color: var(--header-text)
   line-height: 1.35
-  &:hover .link
+  &:hover .link, &:focus-within .link
     opacity: 1
 
 h1
@@ -68,9 +75,9 @@ img
   height: auto
   margin: 1rem auto
   padding: 0
-  &:focus, &:focus-within
-    outline: none !important
-    border: none !important
+  &:focus:not(:focus-visible)
+    outline: none
+    border: none
 
 main
   flex: 1
@@ -86,10 +93,10 @@ em
 b, strong
   font-weight: 700
 
-hr 
+hr
   border: none
   padding: 1px
-  background: darken($haze, 7.5%)
+  background: color.adjust($haze, $lightness: -7.5%)
   opacity: 0.5
   margin: 1rem 0
   @media (prefers-color-scheme: dark)

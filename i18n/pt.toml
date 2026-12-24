@@ -55,6 +55,18 @@ other = "{{ .ReadingTime }} min read"
 [series_posts]
 other = "Postagens nesta série"
 
+[post_navigation]
+other = "Navegação entre postagens"
+
+[main_navigation]
+other = "Navegação principal"
+
+[color_mode]
+other = "Alternar modo claro/escuro"
+
+[to_top]
+other = "Voltar ao topo"
+
 # search
 [quick_links]
   other = "Resultados"
@@ -70,3 +82,9 @@ other = "Postagens nesta série"
   other = "A consulta é muito curta"
 [type_to_search]
   other = "Digite para pesquisar"
+
+[archive]
+other = "Arquivo"
+
+[decade_format]
+other = "Anos {{ .Decade }}"

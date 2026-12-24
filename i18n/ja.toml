@@ -55,6 +55,9 @@ other = "{{ .ReadingTime }} 分で読了"
 [series_posts]
 other = "このシリーズの投稿"
 
+[post_navigation]
+other = "投稿ナビゲーション"
+
 # search
 [quick_links]
   other = "結果"
@@ -70,3 +73,9 @@ other = "このシリーズの投稿"
   other = "検索文字列が短すぎます"
 [type_to_search]
   other = "入力して検索"
+
+[archive]
+other = "アーカイブ"
+
+[decade_format]
+other = "{{ .Decade }}年代"

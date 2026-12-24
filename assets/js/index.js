@@ -92,7 +92,7 @@ function fileClosure(){
   let headingNodes = [], results, link, icon, current, id,
   tags = ['h2', 'h3', 'h4', 'h5', 'h6'];
 
-  current = document.URL;
+  current = document.URL.split('#')[0];
 
   tags.forEach(function(tag){
     const article = elem('.post_content');
@@ -108,6 +108,7 @@ function fileClosure(){
     id = node.getAttribute('id');
     if(id) {
       link.href = `${current}#${id}`;
+      link.setAttribute('aria-label', node.textContent ? node.textContent.trim() : id);
       node.appendChild(link);
       pushClass(node, 'link_owner');
     }
@@ -229,7 +230,7 @@ function fileClosure(){
 
     images.forEach((image) => {
       let alt = image.alt;
-      const figure = image.parentNode.parentNode;
+      const figure = image.closest('figure') || image.parentNode.parentNode;
 
       // Image classes, including ::round
       const altArr = alt.split('::').map(x => x.trim())
@@ -308,30 +309,38 @@ function fileClosure(){
     hljs.initHighlightingOnLoad();
   }
 
- function mark_image_as_scalable(baseParent, image) {
-  let actualWidth = image.naturalWidth;
-  let parentWidth = baseParent.offsetWidth;
-  let actionableRatio = actualWidth / parentWidth;
+  function mark_image_as_scalable(baseParent, image, parentWidth) {
+    let actualWidth = image.naturalWidth;
+    let containerWidth = parentWidth || baseParent.offsetWidth;
+    let actionableRatio = containerWidth ? actualWidth / containerWidth : 0;
 
-  if (actionableRatio > 1) {
-    pushClass(image.parentNode.parentNode, imageScalableClass);
-    image.parentNode.parentNode.dataset.scale = actionableRatio;
+    if (actionableRatio > 1) {
+      const figure = image.closest('figure') || image.parentNode.parentNode;
+      pushClass(figure, imageScalableClass);
+      figure.dataset.scale = actionableRatio;
+    }
   }
- }
 
   (function AltImage() {
     let post = elem('.post_content');
     let images = post ? post.querySelectorAll('img') : [];
+    const loadedImages = Array.from(images).filter((img) => img.complete && img.naturalWidth);
+    const postWidth = loadedImages.length ? post.offsetWidth : 0;
     images ? populateAlt(images) : false;
 
-    images.forEach((image) => image.addEventListener('load', (e) => {
-      mark_image_as_scalable(post, image);
-    }));
+    images.forEach((image) => {
+      if (image.complete && image.naturalWidth) {
+        mark_image_as_scalable(post, image, postWidth);
+      }
+      image.addEventListener('load', () => {
+        mark_image_as_scalable(post, image);
+      });
+    });
   })();
 
   doc.addEventListener('click', function(event) {
     let target = event.target;
-    isClickableImage = target.matches(`.${imageScalableClass}`) || target.closest(`.${imageScalableClass}`) ;
+    const isClickableImage = target.matches(`.${imageScalableClass}`) || target.closest(`.${imageScalableClass}`);
 
     if(isClickableImage) {
       let hasClickableImage = containsClass(target.children[0], imageScalableClass);
@@ -457,13 +466,13 @@ function fileClosure(){
     if(backToTopButton && thisOS === 'iOS') {
       pushClass(backToTopButton, ios);
     }
-    // precisely position back to top button on large screens
-    const buttonParentWidth = backToTopButton.parentNode.offsetWidth;
-    const docWidth = doc.offsetWidth;
-    let leftOffset = (docWidth - buttonParentWidth) / 2;
-    const buttonWidth = backToTopButton.offsetWidth;
-    leftOffset = leftOffset + buttonParentWidth - buttonWidth;
-    if(!isMobileDevice()){
+    // precisely position back to top button on large screens (avoid forced layout read on mobile)
+    if(backToTopButton && !isMobileDevice()){
+      const buttonParentWidth = backToTopButton.parentNode.offsetWidth;
+      const docWidth = doc.offsetWidth;
+      let leftOffset = (docWidth - buttonParentWidth) / 2;
+      const buttonWidth = backToTopButton.offsetWidth;
+      leftOffset = leftOffset + buttonParentWidth - buttonWidth;
       backToTopButton.style.left = `${leftOffset}px`;
     }
   })();
@@ -501,4 +510,8 @@ function fileClosure(){
   // add new code above this line
 }
 
-window.addEventListener(pageHasLoaded, fileClosure());
+if (document.readyState === 'loading') {
+  window.addEventListener(pageHasLoaded, fileClosure);
+} else {
+  fileClosure();
+}

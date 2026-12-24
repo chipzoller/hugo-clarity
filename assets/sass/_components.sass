@@ -1,3 +1,10 @@
+@use "sass:color"
+@use "variables" as *
+@use "override" as *
+
+$imagesPath: '../images/' !default
+$iconsPath: '../icons/' !default
+
 %upcaret
   width: 0
   height: 0
@@ -13,7 +20,6 @@
   &_active
     background-color: rgba($light, 0.05)
     border-radius: 0.25rem
-  &, &_body
   &_icon
     width: 0.7rem
     margin-left: 0.33rem
@@ -102,14 +108,14 @@
   &_sub &_item
     &:not(.nav_child)
       position: relative
-    z-index: 5
-    display: block
-    padding-top: 0.75rem
-    padding-bottom: 0.75rem
-    transition: background 0.3s ease-out
-    margin: 0
-    &:hover
-      color: var(--text-hover)
+      z-index: 5
+      display: block
+      padding-top: 0.75rem
+      padding-bottom: 0.75rem
+      transition: background 0.3s ease-out
+      margin: 0
+      &:hover
+        color: var(--text-hover)
 
   &_brand
     img
@@ -182,13 +188,13 @@
     margin-bottom: 1.33rem
     border-radius: 1.5rem
   &:hover, &:focus
-    background-color: darken($theme, 20%)
+    background-color: color.adjust($theme, $lightness: -20%)
     color: $light
-    border: 1px solid darken($theme, 20%)
+    border: 1px solid color.adjust($theme, $lightness: -20%)
 
   &_translucent
     background-color: rgba($theme, 0.15)
-    color: $theme
+    color: var(--tag-color)
     border: 1px solid transparent
   &_tally
     padding: 0 0.75rem
@@ -282,7 +288,7 @@
     margin: 1rem auto
   &_content
     a:not(.button)
-      color: $theme
+      color: var(--link-color)
     ul, ol
       list-style: initial
       padding: 0.5rem 1.25rem
@@ -290,6 +296,10 @@
         padding-top: 0.25rem
     ol
       list-style: decimal
+  &_body
+    a:not(.button):not(.link)
+      text-decoration: underline
+      text-underline-offset: 2px
 
 .scrollable
   display: grid
@@ -316,8 +326,11 @@
   text-decoration: none !important
   font-size: 1.25rem
   cursor: pointer
-  &, &:focus
+  &:focus:not(:focus-visible)
     outline: none
+  &:focus-visible
+    outline: 2px solid currentColor
+    outline-offset: 2px
 
 .mb-0
   margin-bottom: 0 !important
@@ -447,6 +460,11 @@
     padding: 1rem
   &_footer
     padding: 0 1rem 2.25rem 1rem
+  .pale
+    a:not(.button):not(.link)
+      color: var(--link-color)
+      text-decoration: underline
+      text-underline-offset: 2px
   &_thumbnail
     min-height: 10rem
     display: none
@@ -473,6 +491,63 @@
       left: -2rem
         // display: none
 
+.archive
+  &_details
+    margin-bottom: 0.2rem
+    summary
+      cursor: pointer
+      list-style: none
+      display: flex
+      align-items: center
+      padding: 2px 0
+      // chevron: points right when closed, down when open
+      &::before
+        content: ""
+        flex: none
+        width: 0.45em
+        height: 0.45em
+        margin: 0 12px 0 3px
+        border: solid currentColor
+        border-width: 0 2px 2px 0
+        transform: rotate(-45deg)
+      // hide the native marker in Safari
+      &::-webkit-details-marker
+        display: none
+      &:focus-visible
+        outline: 2px solid currentColor
+        outline-offset: 2px
+      // only with a mouse, touch devices would keep the underline after a tap
+      @media (hover: hover)
+        &:hover
+          text-decoration: underline
+      // easier to tap in the mobile menu
+      @media screen and (max-width: $mobile-menu-breakpoint)
+        min-height: 40px
+    &[open] > summary::before
+      transform: rotate(45deg)
+    // mark the path to the shown post, also while it is collapsed
+    &:has(.archive_active) > summary
+      font-weight: 700
+  &_year, &_month
+    margin-left: 18px
+  &_month summary
+    text-transform: capitalize
+  &_posts
+    list-style: disc
+    padding-left: 36px
+    margin: 5px 0 10px 0
+    li
+      margin-bottom: 4px
+      line-height: 1.4
+    a
+      color: var(--theme)
+      @media (hover: hover)
+        &:hover
+          text-decoration: underline
+  // the shown post: bold like the path to it, no link
+  &_active
+    font-weight: 700
+
 .author
   &_header
     display: grid
@@ -480,7 +555,27 @@
     grid-gap: 1rem
   &_bio
     a
-      color: $theme
+      color: var(--link-color)
+      text-decoration: underline
+      text-underline-offset: 2px
+
+.issue-nav
+  display: flex
+  gap: 1rem
+  margin-top: 2rem
+
+  a
+    flex: 0 1 50%
+    display: flex
+    align-items: center
+    gap: 0.5rem
+    min-height: 44px /* easy to tap */
+
+  /* stays on the right, also without a previous issue */
+  .issue-nav-next
+    margin-left: auto
+    justify-content: flex-end
+    text-align: right
 
 .pagination
   display: flex
@@ -493,7 +588,7 @@
     &:first-child, &:last-child
       display: none
     &.active a
-      background-color: darken($theme, 20%)
+      background-color: color.adjust($theme, $lightness: -20%)
   &-link
     padding: 0.25rem 0.75rem
     background-color: $theme
@@ -535,7 +630,7 @@
 
 figcaption
   font-style: italic
-  opacity: 0.67
+  opacity: 0.85
   font-size: 0.9rem
 
 .to
@@ -581,14 +676,17 @@ figcaption
     background-color: var(--translucent-light)
     border-radius: 1rem
     height: 1.5rem
-    outline: none
     border: none
     -webkit-appearance: none
     cursor: pointer
     position: relative
-    position: relative
     overflow: hidden
     box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.15)
+    &:focus:not(:focus-visible)
+      outline: none
+    &:focus-visible
+      outline: 2px solid $haze
+      outline-offset: 2px
     &::after
       content: ""
       position: absolute
@@ -701,13 +799,17 @@ figcaption
   &_field
     padding: 0.5rem 1rem
     width: 100%
-    outline: none
     color: var(--text)
     background: var(--post-bg)
     border: 1px solid var(--border)
     border-radius: 8px
     font-size: 1rem
     box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.1)
+    &:focus:not(:focus-visible)
+      outline: none
+    &:focus-visible
+      outline: 2px solid var(--link-color)
+      outline-offset: 2px
     &:hover, &:focus
       // background: var(--search-bg)
   &_field:focus + &_label
@@ -768,5 +870,4 @@ figcaption
       padding: 0.5rem 0
 
 .openstreetmap
-	border: none
-	
+  border: none

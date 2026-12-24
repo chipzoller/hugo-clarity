@@ -55,6 +55,9 @@ other = "{{ .ReadingTime }} 分钟阅读"
 [series_posts]
 other = "相关系列文章"
 
+[post_navigation]
+other = "文章导航"
+
 # search
 [quick_links]
   other = "搜索到的结果"
@@ -70,3 +73,9 @@ other = "相关系列文章"
   other = "搜索字符太短"
 [type_to_search]
   other = "请输入内容查找"
+
+[archive]
+other = "归档"
+
+[decade_format]
+other = "{{ .Decade }}年代"

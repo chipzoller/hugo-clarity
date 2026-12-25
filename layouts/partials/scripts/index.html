@@ -1,8 +1,8 @@
 {{- $bundle := partialCached "func/getJavascriptBundle" . }}
-<script type="text/javascript" src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}"></script>
+<script defer src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}"></script>
 {{- partial "search/scripts" . }}
 {{- with site.Params.customJS }}
   {{- range . -}}
-  <script type="text/javascript" src="{{ relURL . }}"></script>
+  <script defer src="{{ relURL . }}"></script>
   {{- end }}
 {{- end }}

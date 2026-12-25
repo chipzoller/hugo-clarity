@@ -33,10 +33,8 @@
 {{ $styles := partialCached "func/getStylesBundle" . }}
 <link rel="preload" href="{{ $styles.RelPermalink }}" integrity = "{{ $styles.Data.Integrity }}" as="style">
 
-<!-- preload main javascript file -->
-{{ $bundle := partialCached "func/getJavascriptBundle" . }}
-<link rel="preload" href="{{ $bundle.RelPermalink }}" as="script" integrity=
-"{{ $bundle.Data.Integrity }}">
+<!-- apply saved color mode before first paint since theme scripts are deferred -->
+<script>(function(){try{var m=localStorage.getItem('colorMode');if(m==='lit'||m==='dim'){document.documentElement.setAttribute('data-mode',m);}}catch(e){}})();</script>
 
 <!-- link main css file -->
 <link rel="stylesheet" type="text/css" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">

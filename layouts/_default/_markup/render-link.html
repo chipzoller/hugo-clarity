@@ -1,0 +1,28 @@
+{{/*
+  Markdown link render hook.
+
+  render-image.html renders Markdown images as a block-level <figure><picture>...</picture></figure>.
+  When an image is wrapped in a Markdown link (e.g. [![alt](img.jpg)](url)), Goldmark's default link
+  renderer emits <p><a href="url"><figure>...</figure></a></p>. Because HTML5 forbids <figure> inside
+  <p>, browsers close <p> and <a> before <figure>, leaving an empty 0x0 <p><a href="url"></a></p>
+  link in the DOM (flagged by Lighthouse accessibility "link-name") and reconstructing a second <a>
+  inside <figure>. Placing <a> directly inside <figure> eliminates the empty link while preserving
+  the clickable image.
+*/}}
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse $dest -}}
+{{- if and (not $u.IsAbs) (not (strings.HasPrefix $dest "/")) (not (strings.HasPrefix $dest "#")) -}}
+  {{- with .Page.Resources.Get $u.Path -}}
+    {{- $dest = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $dest = printf "%s?%s" $dest . }}{{ end -}}
+    {{- with $u.Fragment }}{{ $dest = printf "%s#%s" $dest . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $text := .Text -}}
+{{- $trimmed := strings.TrimSpace $text -}}
+{{- if and (strings.HasPrefix $trimmed "<figure>") (strings.HasSuffix $trimmed "</figure>") (eq (strings.Count "<figure>" $trimmed) 1) -}}
+  {{- $inner := strings.TrimPrefix "<figure>" $trimmed | strings.TrimSuffix "</figure>" -}}
+  <figure><a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ $inner | safeHTML }}</a></figure>
+{{- else -}}
+  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ $text | safeHTML }}</a>
+{{- end -}}

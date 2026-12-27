@@ -40,7 +40,15 @@
     {{- else if strings.HasPrefix . "/" }}
       {{- $image = absURL . }}
     {{- else }}
-      {{- $image = absURL (add $relpath .) }}
+      {{- $res := "" }}
+      {{- if ne $relpath "" }}
+        {{- $res = $.Page.Resources.GetMatch (path.Clean .) }}
+      {{- end }}
+      {{- if $res }}
+        {{- $image = $res.Permalink }}
+      {{- else }}
+        {{- $image = absURL (add $relpath .) }}
+      {{- end }}
     {{- end }}
   {{- end }}
 {{- end }}

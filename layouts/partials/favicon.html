@@ -1,7 +1,13 @@
 {{- $iconsDir := default "icons/" .Site.Params.iconsDir }}
 {{- $appleTouch := absURL (printf "%s%s" $iconsDir "apple-touch-icon.png") }}
-{{- $favicon := absURL (printf "%s%s" $iconsDir "favicon-32x32.png" ) }}
-{{- $manifest := absURL (printf "%s%s" $iconsDir "site.webmanifest" ) }}
+{{- $faviconIco := absURL (printf "%s%s" $iconsDir "favicon.ico") }}
+{{- $favicon16 := absURL (printf "%s%s" $iconsDir "favicon-16x16.png") }}
+{{- $favicon32 := absURL (printf "%s%s" $iconsDir "favicon-32x32.png") }}
+{{- $favicon192 := absURL (printf "%s%s" $iconsDir "android-chrome-192x192.png") }}
+{{- $manifest := absURL (printf "%s%s" $iconsDir "site.webmanifest") }}
 <link rel="apple-touch-icon" sizes="180x180" href="{{ $appleTouch }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ $favicon }}">
+<link rel="icon" href="{{ $faviconIco }}" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ $favicon16 }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ $favicon32 }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ $favicon192 }}">
 <link rel="manifest" href="{{ $manifest }}">

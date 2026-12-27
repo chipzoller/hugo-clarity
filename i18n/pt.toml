@@ -67,6 +67,9 @@ other = "Alternar modo claro/escuro"
 [to_top]
 other = "Voltar ao topo"
 
+[skip_to_content]
+other = "Ir para o conteúdo principal"
+
 # search
 [quick_links]
   other = "Resultados"

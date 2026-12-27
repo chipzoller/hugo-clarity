@@ -45,6 +45,36 @@ a
     outline: 2px solid currentColor
     outline-offset: 2px
 
+.skip_link
+  position: absolute
+  width: 1px
+  height: 1px
+  padding: 0
+  margin: -1px
+  overflow: hidden
+  clip: rect(0, 0, 0, 0)
+  white-space: nowrap
+  border: 0
+  &:focus, &:focus-visible
+    position: fixed
+    top: 0.75rem
+    left: 0.75rem
+    z-index: 1000
+    width: auto
+    height: auto
+    margin: 0
+    padding: 0.5rem 1rem
+    overflow: visible
+    clip: auto
+    white-space: normal
+    background: var(--theme)
+    color: var(--light)
+    border-radius: 0.25rem
+    font-weight: 500
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.25)
+    outline: 2px solid var(--light)
+    outline-offset: 2px
+
 h1,h2,h3,h4,h5,h6
   font-family: inherit
   font-weight: 300

@@ -67,6 +67,9 @@ other = "Toggle light/dark mode"
 [to_top]
 other = "Back to top"
 
+[skip_to_content]
+other = "Skip to main content"
+
 # search
 [quick_links]
   other = "Results"

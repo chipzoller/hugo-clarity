@@ -1,9 +1,17 @@
-{{- $showShare := ne (.Param "showshare") false }}
-{{- $showDate := ne (.Param "showdate") false }}
-{{- $showLastmod := default false (.Param "showLastmod") }}
-{{- $lastmodSeparator := default "/" (.Param "lastmodSeparator") }}
-{{- $showReadTime := ne (.Param "showreadtime") false }}
-{{- $showPostMeta := or ($showShare) ($showDate) ($showReadTime) (isset .Params "tags") }}
+{{- $page := . }}
+{{- $allowShare := true }}
+{{- if reflect.IsMap . }}
+  {{- $page = .page }}
+  {{- if isset . "showShare" }}
+    {{- $allowShare = .showShare }}
+  {{- end }}
+{{- end }}
+{{- $showShare := and $allowShare (ne ($page.Param "showshare") false) }}
+{{- $showDate := ne ($page.Param "showdate") false }}
+{{- $showLastmod := default false ($page.Param "showLastmod") }}
+{{- $lastmodSeparator := default "/" ($page.Param "lastmodSeparator") }}
+{{- $showReadTime := ne ($page.Param "showreadtime") false }}
+{{- $showPostMeta := or ($showShare) ($showDate) ($showReadTime) (isset $page.Params "tags") }}
 {{- $scratch := newScratch }}
 {{- $scratch.Set "writeSeparator" false }}
 {{- if $showPostMeta }}
@@ -12,19 +20,19 @@
   {{- if $showDate }}
     <span>{{ partial "sprite" (dict "icon" "calendar") }}</span>
     <span class="post_date">
-      {{ .Date.Format (default "Jan 2, 2006" $.Site.Params.dateFormat) -}}
-      {{ if (and $showLastmod (ne .Date .Lastmod)) }}
-        {{ $lastmodSeparator }} <time datetime="{{ .Lastmod.Format "Mon Jan 10 17:13:38 2020 -0700" }}">
-        {{ .Lastmod.Format (default "Jan 2, 2006" $.Site.Params.dateFormat) }}</time>
+      {{ $page.Date.Format (default "Jan 2, 2006" $page.Site.Params.dateFormat) -}}
+      {{ if (and $showLastmod (ne $page.Date $page.Lastmod)) }}
+        {{ $lastmodSeparator }} <time datetime="{{ $page.Lastmod.Format "Mon Jan 10 17:13:38 2020 -0700" }}">
+        {{ $page.Lastmod.Format (default "Jan 2, 2006" $page.Site.Params.dateFormat) }}</time>
       {{ end }}	  
     </span>
     {{- $scratch.Set "writeSeparator" true }}
   {{- end }}
   {{- if $showReadTime }}
-    <span class="post_time">{{ if ($scratch.Get "writeSeparator") }} · {{ end }}{{ T "reading_time" . }}</span>
+    <span class="post_time">{{ if ($scratch.Get "writeSeparator") }} · {{ end }}{{ T "reading_time" $page }}</span>
     {{- $scratch.Set "writeSeparator" true }}
   {{- end }}
-  {{- with .Params.tags -}}
+  {{- with $page.Params.tags -}}
     <span>
       {{- if ($scratch.Get "writeSeparator") }}&nbsp;· {{ end }}
       {{- range . }}
@@ -37,7 +45,7 @@
     {{- $scratch.Set "writeSeparator" true }}
   {{- end }}
   {{- if $showShare }}
-    <span class="page_only">{{ if ($scratch.Get "writeSeparator") }}&nbsp;·{{ end }}{{ partial "share" . }}</span>
+    <span class="page_only">{{ if ($scratch.Get "writeSeparator") }}&nbsp;·{{ end }}{{ partial "share" $page }}</span>
     {{- $scratch.Set "writeSeparator" true }}
   {{- end }}
 {{- if $showPostMeta }}

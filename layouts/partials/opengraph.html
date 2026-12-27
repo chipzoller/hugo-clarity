@@ -1,4 +1,4 @@
-{{- $summary := truncate 160 .Summary }}
+{{- $summary := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 }}
 {{- $s := .Site.Params }}
 {{- $p := .Params }}
 
@@ -26,20 +26,23 @@
 {{- $logo := absURL $s.logo }}
 {{- $author := $s.author }}
 {{- with $p.author }}
-  {{ $author := . }}
+  {{- $author = . }}
 {{- end }}
+{{- if reflect.IsMap $author }}
+  {{- $author = $author.name }}
+{{- end }}
+{{- $author = default "" $author }}
 {{- $image := absURL $s.fallBackOgImage }}
-{{- with $p.featureImage }}
-  {{- $fullpath := ( add $relpath . ) -}}
-  {{- $image = absURL $fullpath  }}
-{{- end }}
-{{- with $p.thumbnail }}
-  {{- $fullpath := ( add $relpath . ) -}}
-  {{- $image = absURL $fullpath  }}
-{{- end }}
-{{- with $p.shareImage }}
-  {{- $fullpath := ( add $relpath . ) -}}
-  {{- $image = absURL $fullpath  }}
+{{- range (slice $p.featureImage $p.thumbnail $p.shareImage) }}
+  {{- with . }}
+    {{- if or (strings.HasPrefix . "http://") (strings.HasPrefix . "https://") }}
+      {{- $image = . }}
+    {{- else if strings.HasPrefix . "/" }}
+      {{- $image = absURL . }}
+    {{- else }}
+      {{- $image = absURL (add $relpath .) }}
+    {{- end }}
+  {{- end }}
 {{- end }}
 <meta property="og:locale" content="{{ .Lang }}" />
 {{ range .Translations }}
@@ -84,8 +87,7 @@
 {{- with $mergedKeywordsString }}
   <meta name="keywords" content="{{ $mergedKeywordsString }}" />
 {{- end }}
-{{- if eq .Section $s.blogDir -}}
-  {{- $date := ( .Date.Format "2006-02-01") -}}
+{{- if and .IsPage (eq .Section $s.blogDir) -}}
   {{- $date := (time .Date) }}
   {{- $lastMod := (time .Lastmod) }}
   {{- $categories := slice }}
@@ -101,7 +103,7 @@
   {{- end }}
   <script type="application/ld+json">
     {
-      "@context": "http://schema.org",
+      "@context": "https://schema.org",
       "@type": "BlogPosting",
       "mainEntityOfPage":"{{ $permalink }}",
       "name": "{{ $site }}",

@@ -16,8 +16,14 @@
         {{- end }}
         <div class="pale">
           {{- $summary := truncate 320  (htmlUnescape .Plain) }}
-          {{- if .Params.summary }}
-            {{- $summary = .Params.summary }}
+          {{- $fmSummary := "" }}
+          {{- if ge hugo.Version "0.169.0" }}
+            {{- $fmSummary = .RawSummary }}
+          {{- else }}
+            {{- $fmSummary = .Params.summary }}
+          {{- end }}
+          {{- if $fmSummary }}
+            {{- $summary = $fmSummary }}
           {{- else if .Params.abstract }}
             {{ $summary = .Params.abstract }}
           {{- end }}

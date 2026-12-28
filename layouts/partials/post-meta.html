@@ -18,13 +18,14 @@
   <div class="post_meta">
 {{- end }}
   {{- if $showDate }}
+    {{- $dateFormat := default "Jan 2, 2006" $page.Site.Params.dateFormat }}
     <span>{{ partial "sprite" (dict "icon" "calendar") }}</span>
     <span class="post_date">
-      {{ $page.Date.Format (default "Jan 2, 2006" $page.Site.Params.dateFormat) -}}
+      {{ time.Format $dateFormat $page.Date -}}
       {{ if (and $showLastmod (ne $page.Date $page.Lastmod)) }}
-        {{ $lastmodSeparator }} <time datetime="{{ $page.Lastmod.Format "Mon Jan 10 17:13:38 2020 -0700" }}">
-        {{ $page.Lastmod.Format (default "Jan 2, 2006" $page.Site.Params.dateFormat) }}</time>
-      {{ end }}	  
+        {{ $lastmodSeparator }} <time datetime="{{ $page.Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+        {{ time.Format $dateFormat $page.Lastmod }}</time>
+      {{ end }}
     </span>
     {{- $scratch.Set "writeSeparator" true }}
   {{- end }}

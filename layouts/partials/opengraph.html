@@ -32,44 +32,74 @@
   {{- $author = $author.name }}
 {{- end }}
 {{- $author = default "" $author }}
+{{- $isPost := and .IsPage (eq .Section $s.blogDir) }}
 {{- $image := absURL $s.fallBackOgImage }}
-{{- range (slice $p.featureImage $p.thumbnail $p.shareImage) }}
+{{- range (slice $p.thumbnail $p.featureImage $p.shareImage) }}
   {{- with . }}
-    {{- if or (strings.HasPrefix . "http://") (strings.HasPrefix . "https://") }}
-      {{- $image = . }}
-    {{- else if strings.HasPrefix . "/" }}
-      {{- $image = absURL . }}
-    {{- else }}
-      {{- $res := "" }}
-      {{- if ne $relpath "" }}
-        {{- $res = $.Page.Resources.GetMatch (path.Clean .) }}
-      {{- end }}
-      {{- if $res }}
-        {{- $image = $res.Permalink }}
+    {{- $cleanPath := index (split . "?") 0 }}
+    {{- if ne (lower (path.Ext $cleanPath)) ".svg" }}
+      {{- if or (strings.HasPrefix . "http://") (strings.HasPrefix . "https://") }}
+        {{- $image = . }}
+      {{- else if strings.HasPrefix . "/" }}
+        {{- $image = absURL . }}
       {{- else }}
-        {{- $image = absURL (add $relpath .) }}
+        {{- $res := "" }}
+        {{- if ne $relpath "" }}
+          {{- $res = $.Page.Resources.GetMatch (path.Clean .) }}
+        {{- end }}
+        {{- if $res }}
+          {{- $image = $res.Permalink }}
+        {{- else }}
+          {{- $image = absURL (add $relpath .) }}
+        {{- end }}
       {{- end }}
     {{- end }}
   {{- end }}
+{{- end }}
+{{- $imageAlt := $title }}
+{{- with $p.featureImageAlt }}
+  {{- $imageAlt = . }}
+{{- end }}
+{{- if .IsHome }}
+  {{- $imageAlt = $site }}
 {{- end }}
 <meta property="og:locale" content="{{ .Lang }}" />
 {{ range .Translations }}
 <meta property="og:locale:alternate" content="{{ .Lang }}" />
 {{ end }}
-{{- if .IsHome }}
-<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ $site }}" />
+{{- if $isPost }}
+<meta property="og:type" content="article" />
+{{- if not .Date.IsZero }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+{{- end }}
+{{- if not .Lastmod.IsZero }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />
+{{- end }}
+{{- with $author }}
+<meta property="article:author" content="{{ . }}" />
+{{- end }}
 {{- else }}
-<meta property="og:type" content="article">
+<meta property="og:type" content="website" />
 {{- end }}
 <meta name="description" content="{{ $summary }}" />
 <meta name="twitter:card" content="{{ if $s.largeTwitterCard }}summary_large_image{{ else }}summary{{ end }}" />
-<meta name="twitter:creator" content="{{ $s.twitter }}">
-<meta name="twitter:title" content="{{ .Title }}" />
-<meta name="twitter:image" content="{{ $image }}"/>
+{{- with $s.twitter }}
+<meta name="twitter:creator" content="{{ . }}" />
+{{- end }}
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $summary }}" />
+<meta name="twitter:image" content="{{ $image }}" />
+{{- with $imageAlt }}
+<meta name="twitter:image:alt" content="{{ . }}" />
+{{- end }}
 <meta property="og:url" content="{{ $permalink }}" />
 <meta property="og:title" content="{{ $title }}" />
 <meta property="og:description" content="{{ $summary }}" />
 <meta property="og:image" content="{{ $image }}" />
+{{- with $imageAlt }}
+<meta property="og:image:alt" content="{{ . }}" />
+{{- end }}
 {{- $mergedKeywords := slice }}
 {{- with $s.keywords }}
   {{- range . }}
@@ -95,7 +125,7 @@
 {{- with $mergedKeywordsString }}
   <meta name="keywords" content="{{ $mergedKeywordsString }}" />
 {{- end }}
-{{- if and .IsPage (eq .Section $s.blogDir) -}}
+{{- if $isPost -}}
   {{- $date := (time .Date) }}
   {{- $lastMod := (time .Lastmod) }}
   {{- $categories := slice }}

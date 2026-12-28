@@ -23,8 +23,9 @@
 
 {{ $plausible := $config.plausible_analytics }}
 {{- if $plausible.enable }}
+{{- $plausibleScript := default "plausible" (or $plausible.scriptName $plausible.scritpName) }}
 <script async defer data-domain="{{ $plausible.websiteDomain }}"
-src='https://{{ default "plausible.io" $plausible.plausibleDomain }}/js/{{ default "plausible" $plausible.scritpName }}.js'>
+src='https://{{ default "plausible.io" $plausible.plausibleDomain }}/js/{{ $plausibleScript }}.js'>
 </script>
 {{- end }}
 
@@ -54,4 +55,8 @@ src='https://{{ default "plausible.io" $plausible.plausibleDomain }}/js/{{ defau
 
 {{- with $config.umami_data_website_id }}
 <script defer src="{{ $config.umami_script_url }}" data-website-id="{{ . }}"></script>
+{{- end }}
+
+{{- with $config.goatcounter }}
+<script data-goatcounter="{{ . }}" async src='{{ default "https://gc.zgo.at/count.js" $config.goatcounter_script_url }}'></script>
 {{- end }}

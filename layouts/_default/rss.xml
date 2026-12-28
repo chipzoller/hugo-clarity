@@ -34,8 +34,14 @@
       <guid>{{ .Permalink }}</guid>
       <description>
         {{ if ne site.Params.rss_summary false }}
-          {{ if .Params.summary }}
-            {{ .Params.summary | html }}
+          {{- $fmSummary := "" }}
+          {{- if ge hugo.Version "0.169.0" }}
+            {{- $fmSummary = .RawSummary }}
+          {{- else }}
+            {{- $fmSummary = .Params.summary }}
+          {{- end }}
+          {{ if $fmSummary }}
+            {{ $fmSummary | html }}
           {{ else if .Params.abstract }}
             {{ .Params.abstract | html }}
           {{ else if .Summary }}

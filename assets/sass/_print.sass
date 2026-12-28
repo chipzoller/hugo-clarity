@@ -1,0 +1,78 @@
+// Print stylesheet: hide UI chrome, save ink, keep articles readable on paper
+@media print
+  @page
+    margin: 1.5cm
+
+  html, body
+    background: #fff !important
+    color: #000 !important
+    font-size: 11pt
+    line-height: 1.45
+
+  .skip_link,
+  .nav_header,
+  .sidebar,
+  .footer,
+  .to_top,
+  .pagination,
+  .post_share,
+  .panel_box,
+  .panel_from,
+  .panel_expand,
+  .search,
+  .post_comments,
+  .excerpt_more
+    display: none !important
+
+  .grid-inverse,
+  .wrap.content
+    display: block !important
+    max-width: 100% !important
+    width: 100% !important
+    margin: 0 !important
+    padding: 0 !important
+
+  .post_item,
+  .post_content
+    background: transparent !important
+    box-shadow: none !important
+
+  h1, h2, h3, h4
+    color: #000 !important
+    break-after: avoid
+    page-break-after: avoid
+
+  blockquote, pre, figure, table, img
+    break-inside: avoid
+    page-break-inside: avoid
+
+  img
+    max-width: 100% !important
+    height: auto !important
+
+  a
+    color: #000 !important
+    text-decoration: underline
+
+  .post_body a[href^="http"]::after
+    content: " (" attr(href) ")"
+    font-size: 0.85em
+    color: #333
+    word-break: break-all
+
+  .highlight_wrap,
+  .highlight,
+  .highlight pre
+    max-height: none !important
+    overflow: visible !important
+
+  .highlight_wrap,
+  .highlight pre
+    background: #f7f7f7 !important
+    color: #000 !important
+    border: 1px solid #ccc
+    white-space: pre-wrap !important
+    word-break: break-word !important
+
+  .highlight pre span
+    color: inherit !important

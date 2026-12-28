@@ -72,6 +72,9 @@
         {{ $item := printf "%s" . | printf "%s%s" "." | printf "%s%s" $name | printf "%s" }}
         {{ $itemDisk := path.Join $diskPath $item }}
         {{ $itemWeb := path.Join $webPath $item }}
+        {{- with $image -}}
+          {{ $itemWeb = path.Join (path.Dir .RelPermalink) (path.Base $item) }}
+        {{- end -}}
         {{- if fileExists $itemDisk -}}
           <source srcset="{{ $itemWeb }}" type="image/{{ . }}">
         {{- end -}}

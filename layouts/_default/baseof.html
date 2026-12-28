@@ -28,8 +28,9 @@
     data-lang="{{ .Lang }}"
   >
     {{- partialCached "scripts/google/tag-manager" (dict "noscript" true) }}
+    <a class="skip_link" href="#main-content">{{ T "skip_to_content" | default "Skip to main content" }}</a>
     {{- partial "header" . }}
-    <main>
+    <main id="main-content">
       {{- block "main" . }}{{ end }}
     </main>
 

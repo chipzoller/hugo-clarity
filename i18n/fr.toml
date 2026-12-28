@@ -67,6 +67,9 @@ other = "Basculer le thème clair ou sombre"
 [to_top]
 other = "Retour en haut de page"
 
+[skip_to_content]
+other = "Aller au contenu principal"
+
 # search
 [quick_links]
   other = "Résultats"

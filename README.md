@@ -222,6 +222,8 @@ These options set global values that some pages or all pages in the site use by 
 | plausible_analytics        | boolean                     | no                  |
 | matomo_analytics           | boolean                     | no                  |
 | umami_data_website_id      | string                      | no                  |
+| goatcounter                | string                      | no                  |
+| goatcounter_script_url     | string                      | no                  |
 | description                | string                      | yes                 |
 | keywords                   | array of strings            | yes                 |
 | introDescription           | string                      | yes                 |
@@ -349,6 +351,11 @@ If using [Umami Analytics](https://umami.is/), uncomment and configure the follo
 
 * `umami_data_website_id` - The data website ID provided in the script by Umami.  It should be in the form of a GUID (# characters):  8-4-4-4-12.
 * `umami_script_url` - This is pre-loaded with the cloud-hosted Umami Script URL, but can be changed if you are self-hosting.
+
+If using [GoatCounter Analytics](https://www.goatcounter.com/), uncomment and configure the following in *params.toml*:
+
+* `goatcounter` - Your GoatCounter endpoint URL (e.g. `https://mycode.goatcounter.com/count`).
+* `goatcounter_script_url` - Optional script URL (defaults to `https://gc.zgo.at/count.js`); set this if you self-host the script.
 
 > NOTE:  The head partial only loads analytics if the hugo environment is NOT `development`.  
 

@@ -37,6 +37,11 @@ numberOfTagsShown = 14 # Applies for all other default & custom taxonomies. e.g 
 # Details on page bundles: https://gohugo.io/content-management/page-bundles/#leaf-bundles
 usePageBundles = false
 
+# Automatically generate responsive WebP srcset variants via Hugo Pipes for processed raster images
+# (page bundle resources, assets/ images, and remote images). Requires Hugo Extended.
+# enableResponsiveWebP = true
+# webpQuality = 80 # WebP encoding quality (1-100, default 80)
+
 # Path variables
 #
 # By default, each of these directories are children of the `static` directory.

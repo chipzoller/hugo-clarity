@@ -64,6 +64,20 @@
       {{- $bundle = false -}}
     {{- end -}}
   {{- end -}}
+  {{- if and (not $image) (not $svgContent) -}}
+    {{- $asset := resources.Get (strings.TrimPrefix "/" $file) -}}
+    {{- if and $asset (eq $asset.MediaType.MainType "image") -}}
+      {{- if eq $asset.MediaType.SubType "svg" -}}
+        {{- $svgContent = $asset.Content -}}
+        {{- $file = $asset.RelPermalink -}}
+        {{- $bundle = false -}}
+        {{- $scratch.Add "classes" " image_svg" -}}
+      {{- else -}}
+        {{- $image = $asset -}}
+        {{- $bundle = false -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 
 {{- $diskPath := "" -}}

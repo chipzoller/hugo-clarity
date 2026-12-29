@@ -230,6 +230,8 @@ These options set global values that some pages or all pages in the site use by 
 | introURL                   | string/false                | no                  |
 | numberOfTagsShown          | integer                     | no                  |
 | usePageBundles             | boolean                     | yes                 |
+| enableResponsiveWebP       | boolean                     | no                  |
+| webpQuality                | integer                     | no                  |
 | fallBackOgImage            | file path (string)          | no                  |
 | codeMaxLines               | integer                     | yes                 |
 | codeLineNumbers            | boolean                     | yes                 |
@@ -427,6 +429,16 @@ If you have an existing site that is not using page bundles but would like to st
 If you are using page bundles (see above) and reference `sample.jpg` in your post, Hugo Clarity will check to see if the same image (based on filename) exists in the modern formats of [WebP](https://en.wikipedia.org/wiki/WebP), [AVIF](https://en.wikipedia.org/wiki/AVIF) or [JXL](https://en.wikipedia.org/wiki/JPEG_XL). If it does, these will be presented to browsers as alternative options. Browsers that [support these formats and the `<picture>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture#the_type_attribute) will load them, while browsers that do not will fall-back to the default image.
 
 Note that this does not *create* the other versions of the image for you, it simply checks to see if they exist. You may want to automate this process in your site build; [here is one example](https://github.com/rootwork/rootwork.org/blob/main/scripts/image_optimize.sh).
+
+Alternatively, you can let Hugo generate responsive WebP variants automatically at build time by setting `enableResponsiveWebP = true` in your site parameters (requires Hugo Extended):
+
+```toml
+[params]
+enableResponsiveWebP = true
+webpQuality = 80 # optional, defaults to 80
+```
+
+When enabled, processed raster images (JPEG, PNG, or WebP from page bundles, the `assets` directory, or remote URLs) get resized WebP `srcset` and `sizes` variants (`300w`/`600w` for thumbnails; `480w`/`800w`/`1200w`/`1600w` for article images) inside `<picture><source type="image/webp" ...>`, while keeping the original `<img>` as fallback. Any pre-generated `.avif` or `.jxl` files on disk continue to be served alongside it.
 
 #### Image captions
 

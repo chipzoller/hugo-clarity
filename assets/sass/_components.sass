@@ -173,8 +173,10 @@ $iconsPath: '../icons/' !default
   text-transform: uppercase
   border: 1px solid $theme
   border-radius: 1.5rem
+  font-family: inherit
   font-size: 0.9rem
   align-items: center
+  cursor: pointer
   user-select: none
   &_back
     color: $light
@@ -355,14 +357,20 @@ $iconsPath: '../icons/' !default
       top: 1rem
       right: 1.5rem
       padding: 0.5rem
+      border: none
       border-radius: 50%
+      background: transparent
+      color: inherit
       cursor: pointer
       @media screen and (min-width: 992px)
         display: none
     &_sort
+      font-family: inherit
       font-size: 1rem
       color: var(--light)
       background: var(--theme)
+      border: none
+      cursor: pointer
       position: absolute
       top: 1.5rem
       left: 1.5rem

@@ -29,7 +29,7 @@
       </div>
       {{- if ( ne $s.introURL false ) }}
       {{- $r := T "read_more" }}
-      <a href='{{ absLangURL (default "about/" $s.introURL) }}' class="button mt-1" role="button" title='{{ $r }}'>{{ $r }}</a>
+      <a href='{{ absLangURL (default "about/" $s.introURL) }}' class="button mt-1" title='{{ $r }}'>{{ $r }}</a>
       {{- end }}
     {{- end }}
 
@@ -100,7 +100,7 @@
         {{ end }}
         {{ if gt (len $value.ByCount) $tagsLimit }}
         <br>
-        <div class="post_tags_toggle button">{{ T (printf "all_%s" (lower $key)) }}</div>
+        <button type="button" class="post_tags_toggle button">{{ T (printf "all_%s" (lower $key)) }}</button>
         {{- $tagsInfo := newScratch }}
         <div class="post_tags">
           <div class="tags_list">
@@ -111,11 +111,11 @@
               <span class="button_tally">{{ .Count }}</span>
             </a>
             {{ end }}
-            <div class="tags_sort"><span title="sort alphabetically">[A~Z]</span><span title="sort by count">[0~9]</span>
-            </div>
-            <span class="tags_hide"><svg class="icon">
+            <button type="button" class="tags_sort" aria-label="Sort tags"><span title="sort alphabetically">[A~Z]</span><span title="sort by count">[0~9]</span>
+            </button>
+            <button type="button" class="tags_hide" aria-label="Close"><svg class="icon" aria-hidden="true">
             <use xlink:href="#closeme"></use>
-          </svg></span>
+          </svg></button>
           </div>
         </div>
         {{- end }}

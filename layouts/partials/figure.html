@@ -61,6 +61,36 @@
   {{- end -}}
 {{- end -}}
 
+{{- $isFeatured := in $classes "image_featured" -}}
+{{- $isThumbnail := in $classes "image_thumbnail" -}}
+{{- $srcset := slice -}}
+{{- $sizes := "(max-width: 992px) 100vw, 800px" -}}
+{{- if $isThumbnail -}}
+  {{- $sizes = "(max-width: 667px) 100vw, 300px" -}}
+{{- end -}}
+{{- if and site.Params.enableResponsiveWebP $image -}}
+  {{- if in (slice "jpeg" "png" "webp") $image.MediaType.SubType -}}
+    {{- $quality := default 80 site.Params.webpQuality -}}
+    {{- $widths := slice 480 800 1200 1600 -}}
+    {{- if $isThumbnail -}}
+      {{- $widths = slice 300 600 -}}
+    {{- end -}}
+    {{- range $widths -}}
+      {{- if lt . $image.Width -}}
+        {{- $r := $image.Resize (printf "%dx webp q%d" . $quality) -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and (le $image.Width 2000) (or $srcset (ne $image.MediaType.SubType "webp")) -}}
+      {{- $full := $image -}}
+      {{- if ne $image.MediaType.SubType "webp" -}}
+        {{- $full = $image.Resize (printf "%dx webp q%d" $image.Width $quality) -}}
+      {{- end -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $full.RelPermalink $full.Width) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
 <figure>
   <picture>
 
@@ -68,6 +98,9 @@
     {{- with $file -}}
       {{ $name := replace $file (path.Ext $file) "" }}
       {{ $ext := slice "avif" "webp" "jxl" }}
+      {{- if $srcset -}}
+        {{ $ext = slice "avif" "jxl" }}
+      {{- end -}}
       {{- range $ext -}}
         {{ $item := printf "%s" . | printf "%s%s" "." | printf "%s%s" $name | printf "%s" }}
         {{ $itemDisk := path.Join $diskPath $item }}
@@ -80,9 +113,11 @@
         {{- end -}}
       {{- end -}}
     {{- end -}}
+    {{- if $srcset -}}
+      <source type="image/webp" srcset="{{ delimit $srcset ", " }}" sizes="{{ $sizes }}">
+    {{- end -}}
 
     {{/* Render image and attributes. */}}
-    {{- $isFeatured := in $classes "image_featured" -}}
     <img
       {{- if $isFeatured }}
       loading="eager"

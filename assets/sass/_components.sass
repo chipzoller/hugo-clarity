@@ -64,7 +64,7 @@ $iconsPath: '../icons/' !default
     padding-bottom: 0.5rem
     z-index: 3
     & + a
-      @media screen and (min-width: $mobile-menu-breakpoint)
+      @media screen and (width >= $mobile-menu-breakpoint)
         padding-top: 0
     &:not(:first-child)
       position: relative
@@ -80,7 +80,7 @@ $iconsPath: '../icons/' !default
     overflow: initial
     border-radius: 0.5rem
     padding-bottom: 0.5rem
-    @media screen and (min-width: $mobile-menu-breakpoint)
+    @media screen and (width >= $mobile-menu-breakpoint)
       color: var(--text)
     &::before, &::after
       content: ""
@@ -88,7 +88,7 @@ $iconsPath: '../icons/' !default
     &::before
       @extend %upcaret
       z-index: 1
-      @media screen and (min-width: $mobile-menu-breakpoint)
+      @media screen and (width >= $mobile-menu-breakpoint)
         border-bottom: 0.5rem solid var(--choice-bg)
     &::after
       top: 0
@@ -98,7 +98,7 @@ $iconsPath: '../icons/' !default
       background: var(--translucent-light)
       border-radius: 0.5rem
       box-shadow: 0 1rem 3rem rgba(0,0,0,0.25)
-    @media screen and (min-width: $mobile-menu-breakpoint)
+    @media screen and (width >= $mobile-menu-breakpoint)
       background: var(--choice-bg)
       width: auto
       white-space: nowrap;
@@ -121,7 +121,7 @@ $iconsPath: '../icons/' !default
     img
       max-width: 15rem
       margin: 0
-    @media screen and (min-width: $mobile-menu-breakpoint)
+    @media screen and (width >= $mobile-menu-breakpoint)
       padding-left: 0
       // margin-left: -16rem
       // transform: translateX(50rem)
@@ -130,7 +130,7 @@ $iconsPath: '../icons/' !default
 
   &_center
     display: none
-    @media screen and (min-width: $mobile-menu-breakpoint)
+    @media screen and (width >= $mobile-menu-breakpoint)
       display: flex
       flex: 1
       align-items: center
@@ -139,7 +139,7 @@ $iconsPath: '../icons/' !default
         flex: initial
 
   &_hide
-    @media screen and (min-width: $mobile-menu-breakpoint)
+    @media screen and (width >= $mobile-menu-breakpoint)
       display: none
   &_close
     display: none
@@ -486,13 +486,13 @@ $iconsPath: '../icons/' !default
   &_thumbnail
     min-height: 10rem
     display: none
-    @media screen and (min-width: $mobile-menu-breakpoint)
+    @media screen and (width >= $mobile-menu-breakpoint)
       display: block
       border-radius: 0.5rem
   &_footer
     &.partition
       display: grid
-      @media screen and (min-width: $mobile-menu-breakpoint)
+      @media screen and (width >= $mobile-menu-breakpoint)
         grid-template-columns: 2fr 7fr
         grid-gap: 1rem
 .sidebar
@@ -539,7 +539,7 @@ $iconsPath: '../icons/' !default
         &:hover
           text-decoration: underline
       // easier to tap in the mobile menu
-      @media screen and (max-width: $mobile-menu-breakpoint)
+      @media screen and (width < $mobile-menu-breakpoint)
         min-height: 40px
     &[open] > summary::before
       transform: rotate(45deg)
@@ -685,7 +685,7 @@ figcaption
     display: grid
     align-items: center
     margin: 0 0.5rem
-    @media screen and (min-width: $mobile-menu-breakpoint)
+    @media screen and (width >= $mobile-menu-breakpoint)
       margin: 0 1.5rem
       grid-template-columns: 1fr
 

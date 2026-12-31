@@ -1,7 +1,7 @@
 @use "variables" as *
 @use "override" as *
 
-@media screen and (max-width: $mobile-menu-breakpoint)
+@media screen and (width < $mobile-menu-breakpoint)
   .nav
     // padding-bottom: 2rem
     &, &_body
